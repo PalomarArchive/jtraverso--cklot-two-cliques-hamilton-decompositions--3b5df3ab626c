@@ -1,0 +1,39 @@
+name = "cklot_two_cliques"
+version = "0.1.0"
+defaultTargets = ["CKLOTTwoCliques", "CKLOTTwoCliquesChallenge", "CKLOTTwoCliquesSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "robust_expansion_palomar"
+git = "https://github.com/jtraverso/overfull-criteria"
+rev = "ce7f10c99acd753956f214fa93f1b9f48ecba654"
+
+[[require]]
+name = "walecki"
+git = "https://github.com/jtraverso/walecki-decompositions"
+rev = "5e8a6eab7b0c8dacc4eb41b5c480bb90ed449a0e"
+
+[[require]]
+name = "cklot_hd"
+git = "https://github.com/jtraverso/dense-hamilton-decompositions"
+rev = "7243fec7887727e79d09ef3c87530e99556430e1"
+
+[[lean_lib]]
+name = "CKLOTTwoCliques"
+globs = ["CKLOTTwoCliques.+"]
+
+[[lean_lib]]
+name = "CKLOTTwoCliquesChallenge"
+roots = ["CKLOTTwoCliquesChallenge"]
+
+[[lean_lib]]
+name = "CKLOTTwoCliquesSolution"
+roots = ["CKLOTTwoCliquesSolution"]

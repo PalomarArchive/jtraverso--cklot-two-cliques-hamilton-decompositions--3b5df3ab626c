@@ -1,0 +1,21 @@
+{
+  "challenge_module": "CKLOTTwoCliquesChallenge",
+  "solution_module": "CKLOTTwoCliquesSolution",
+  "theorem_names": [
+    "CKLOT.theorem133"
+  ],
+  "definition_names": [
+    "CKLOT.pairs",
+    "CKLOT.IsCloseTwoCliques",
+    "CKLOT.CycAdj",
+    "CKLOT.HamMatchDecomp",
+    "CKLOT.IsMinCut",
+    "CKLOT.Theorem133"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
