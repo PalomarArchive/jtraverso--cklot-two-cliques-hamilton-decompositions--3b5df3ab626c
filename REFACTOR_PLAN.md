@@ -219,3 +219,25 @@ public black boxes, with new names, new statements and attribution in every docs
     1298/23740 (5.47 %) after.
   - The per-file overlap of the eight files is unchanged: 61–84 %, PrescribedPiece 54 %.
     Without a 000032 v2 this overlap is structural, as explained above.
+
+## Switch to 000032 v2 (done)
+
+* `robust_expansion_palomar` is pinned to overfull-criteria @ `6a0889e`, version 2 of 000032 on
+  branch cklot-keep-v2. The dependency clone is
+  `C:\lean\cklot_two_cliques_deps\oc_v2_6a0889e`: a standalone clone at the pinned commit, with
+  the build of `C:\lean\oc_v2` copied in.
+* The eight adapted files are deleted. `Assembly`, `PrescribedWinding`, `AssemblyDeletion` and
+  `PrescribedPacking` (the last only in a comment) now use the v2 theorems
+  `kuhn_osthus_lemma_11_2_from_physical_reserves_keep`,
+  `exists_kuhn_osthus_parity_on_common_partition_keep`, `parityPieceOrder`,
+  `exists_original_interval_after_prefix_deletion_of_endpoints(_ordinary)`. Their statements are
+  textually identical to the deleted local ones.
+* Scans against v2:
+  - No shared declaration names and no identical declaration bodies.
+  - Long-line overlap 566/22713 (2.49 %), down from 5.47 %.
+  - Remaining files above 20 %: `PrescribedWinding` (43 %), `IndexedPacking` (43 %) and
+    `AssemblyDeletion` (33 %). These are the secondary generalisations of
+    `pack_original_intervals_on_winding_intervals` and
+    `exists_disjoint_exceptional_factor_packing` (item 7 of the v2 list, not exported by v2).
+* cklot_hd is not switched. Its `robust_expansion_palomar` junction points to the shared
+  `C:\lean\cklot_deps\oc` (ce7f10c), which the P3 session is using.

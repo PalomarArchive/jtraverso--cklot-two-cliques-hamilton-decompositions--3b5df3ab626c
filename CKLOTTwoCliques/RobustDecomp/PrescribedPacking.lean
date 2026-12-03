@@ -18,7 +18,7 @@ The rounds of a factor packing are built one after the other (`exists_disjoint_i
 The piece of round `a` on interval and style `i` is built in the residual host from which the
 exceptional arcs reserved for all other pieces have been removed (`reservedElsewhere`), so it uses
 its own prescribed exceptional arcs. The single-piece construction is a hypothesis here
-(`hLocal`); in CKLOT it is discharged by `original_interval_after_prefix_deletion_prescribed`.
+(`hLocal`); in CKLOT it is discharged by `exists_original_interval_after_prefix_deletion_of_endpoints`.
 -/
 
 namespace CKLOT

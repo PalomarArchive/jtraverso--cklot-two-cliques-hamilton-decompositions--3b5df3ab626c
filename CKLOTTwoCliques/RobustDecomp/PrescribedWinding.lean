@@ -6,7 +6,7 @@ Authors: Juan Pablo Traverso Gianini
 module
 
 public import CKLOTTwoCliques.RobustDecomp.PrescribedPacking
-public import CKLOTTwoCliques.RobustDecomp.PrescribedPiece
+public import OverfullWork.KuhnOsthusPrescribedEndpointInterval
 public import OverfullWork.KuhnOsthusWindingExceptionalPacking
 
 @[expose] public section
@@ -96,7 +96,7 @@ theorem prescribed_intervals_on_winding_intervals
           inDegree (⨆ t, ⨆ j, (F t j).digraph) x = dd ∧
             outDegree (⨆ t, ⨆ j, (F t j).digraph) x = dd := by
   classical
-  obtain ⟨N,hN⟩ := original_interval_after_prefix_deletion_ordinary.{u}
+  obtain ⟨N,hN⟩ := exists_original_interval_after_prefix_deletion_of_endpoints_ordinary.{u}
     d δ ε ν τ γ hν hWidth hε hε1 hτγ hγ hd hCost hDegrees hTol
   refine ⟨N,?_⟩
   intro V _ K l q G G₀ Z R P C m r e endpointCap routeCap ε₀ a η hq own endpoint loss C' E

@@ -8,8 +8,8 @@ module
 public import CKLOTTwoCliques.RobustDecomp.AssemblyEncodedPacking
 public import CKLOTTwoCliques.RobustDecomp.AssemblyHelpers
 public import CKLOTTwoCliques.RobustDecomp.AssemblyDecode
-public import CKLOTTwoCliques.RobustDecomp.ParityCommonKeep
-public import CKLOTTwoCliques.RobustDecomp.RobustDecompKeep
+public import OverfullWork.KuhnOsthusParityCommonKeep
+public import OverfullWork.KuhnOsthusPhysicalReservesKeep
 public import OverfullWork.KuhnOsthusChordOnCommonPartition
 
 @[expose] public section
@@ -147,7 +147,7 @@ theorem robust_decomposition_prescribed_deg (d : ℝ) (hd : 0 < d) (hd₁ : d �
           ∀ x y, (H ⊔ Rob).Adj x y ↔ ∃ c, (∀ k, (rows (π c) k).1 ≠ x) ∧ τ c x = y := by
   obtain ⟨d₁MaxC,hd₁MaxC,hChord⟩ :=
     exists_kuhn_osthus_chord_on_common_partition.{u} d 2 hd hd₁ (by norm_num)
-  obtain ⟨d₁MaxP,ξMaxP,hd₁MaxP,hξMaxP,hParity⟩ := parity_on_common_partition_keep.{u} d hd hd₁
+  obtain ⟨d₁MaxP,ξMaxP,hd₁MaxP,hξMaxP,hParity⟩ := exists_kuhn_osthus_parity_on_common_partition_keep.{u} d hd hd₁
   refine ⟨min d₁MaxC d₁MaxP,lt_min hd₁MaxC hd₁MaxP,?_⟩
   intro d₁ hd₁0 hd₁Max hd₁d
   obtain ⟨ξMaxC,εC,hξMaxC,hεC,hεCd,hChord'⟩ :=
@@ -160,7 +160,7 @@ theorem robust_decomposition_prescribed_deg (d : ℝ) (hd : 0 < d) (hd₁ : d �
   obtain ⟨NE,hEnc⟩ := encoded_winding_packing.{u} d δ ε ν τ₀ γ hν hWidth hε hε1 hτγ hγ hdε
     hCost hDegrees hTol
   obtain ⟨NP,hParReady⟩ := hParity J
-  obtain ⟨NR,hRob⟩ := lemma_11_2_from_physical_reserves_keep.{u} d₁ hd₁0 (by linarith)
+  obtain ⟨NR,hRob⟩ := kuhn_osthus_lemma_11_2_from_physical_reserves_keep.{u} d₁ hd₁0 (by linarith)
   refine ⟨max NC (max NE (max NP NR)),?_⟩
   intro α _ _ T n f j jP g q m mWalk mStyle r₂ r₃ r G₀ X cell Rc Rp hi hiP hj hjP eC eP
     endpointCap routeCap ε₀ a η r₁ s rows XC XP eligC eligP loss

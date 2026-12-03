@@ -19,10 +19,10 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "ce7f10c99acd753956f214fa93f1b9f48ecba654",
+   "rev": "6a0889ebb68dbdc519b629453f0cf203b83d65be",
    "name": "robust_expansion_palomar",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "ce7f10c99acd753956f214fa93f1b9f48ecba654",
+   "inputRev": "6a0889ebb68dbdc519b629453f0cf203b83d65be",
    "inherited": false,
    "configFile": "lakefile.toml"
   },

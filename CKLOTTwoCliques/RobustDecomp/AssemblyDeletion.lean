@@ -113,7 +113,7 @@ theorem prescribed_intervals_after_deletion
           inDegree (⨆ t, ⨆ j, (F t j).digraph) x = dd ∧
             outDegree (⨆ t, ⨆ j, (F t j).digraph) x = dd := by
   classical
-  obtain ⟨N,hN⟩ := original_interval_after_prefix_deletion_ordinary.{u}
+  obtain ⟨N,hN⟩ := exists_original_interval_after_prefix_deletion_of_endpoints_ordinary.{u}
     d δ ε ν τ γ hν hWidth hε hε1 hτγ hγ hd hCost hDegrees hTol
   refine ⟨N,?_⟩
   intro V _ K l q G G₀ D Z R P C m r e endpointCap routeCap lossD ε₀ a η hq own endpoint loss C' E

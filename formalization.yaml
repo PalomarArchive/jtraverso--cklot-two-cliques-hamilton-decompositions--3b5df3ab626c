@@ -65,17 +65,18 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
-  - id: "PALOMAR-2026-11-22-000032 v1 (jtraverso/overfull-criteria @ ce7f10c)"
+  - id: "PALOMAR-2026-11-22-000032 v2 (jtraverso/overfull-criteria @ 6a0889e)"
     relationship: "builds-on"
     note: >-
       Pinned dependency: robust expanders, the Kühn–Osthus robust decomposition lemma and its
       preparation (Lemmas 7.6, 9.7, 10.5, 11.2 in their numbering), Vizing's theorem, equitable
       colourings, uniform random partitions, Hall-type lemmas. They are imported, not copied.
-      Eight modules (RobustDecomp/Keep, PrepareKeep, JointKeep, ParityKeep, ParityReserveKeep,
-      ParityCommonKeep, RobustDecompKeep, PrescribedPiece) restate lemmas of this entry under
-      new names with strengthened conclusions, with proofs adapted from it. The extra
-      conclusion is that each Hamilton cycle contains its own special path system, which
-      CKLOT Lemma 2.9.4(ii)(b) needs and which the exported statements do not record.
+      Version 2 of the entry exports the strengthened ("keep") forms used for CKLOT
+      Lemma 2.9.4(ii)(b): each Hamilton cycle contains its own special path system, parity
+      blocks are whole pieces, and interval pieces have prescribed exceptional endpoints
+      (OverfullWork.KuhnOsthus*Keep, OverfullWork.KuhnOsthusPrescribedEndpointInterval).
+      Three modules (RobustDecomp/PrescribedWinding, AssemblyDeletion, IndexedPacking)
+      generalise packing lemmas of the entry, with proofs that follow the originals.
   - id: "PALOMAR-2026-11-30-000040 (jtraverso/dense-hamilton-decompositions @ 7243fec)"
     relationship: "builds-on"
     note: >-

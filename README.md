@@ -44,8 +44,8 @@ is the same as "for every sufficiently small `ε_ex > 0`". Large `ε_ex` is not 
 
 ## Structure of the proof
 
-The development follows Chapters 2, 3 and 5 of the memoir (201 modules under
-`CKLOTTwoCliques/`, about 59 000 lines).
+The development follows Chapters 2, 3 and 5 of the memoir (193 modules under
+`CKLOTTwoCliques/`, about 56 500 lines).
 
 * `Pairs.lean`, `Trichotomy.lean`: edge counting between vertex sets, the closeness notions and
   Lemma 1.3.2 (the trichotomy). The trichotomy is proved here but it is not part of the audited
@@ -58,8 +58,9 @@ The development follows Chapters 2, 3 and 5 of the memoir (201 modules under
   Lemmas 2.7.3–2.7.5, which handle critical and non-critical graphs (the `Crit*`, `NonCrit*` and
   `FewCross*` files).
 * `RobustDecomp/`, §2.9. This part contains the robust decomposition lemma with the special path
-  systems kept (Lemma 2.9.4) and Corollary 2.9.5. It is obtained from the Kühn–Osthus robust
-  decomposition lemma of PALOMAR-2026-11-22-000032.
+  systems kept (Lemma 2.9.4) and Corollary 2.9.5. It is obtained from the strengthened ("keep")
+  forms of the Kühn–Osthus robust decomposition lemma exported by version 2 of
+  PALOMAR-2026-11-22-000032.
 * `TwoCliques/Thm133*.lean`, `TwoCliques/P4d*.lean`, §2.10. These files hold Steps 1–8 of the
   proof of Theorem 1.3.3, the explicit constants (`ε₀ ≤ 10⁻¹⁴`) and the final count via the
   minimum cut (`HamMatchDecomp.minCut_count`).
@@ -69,21 +70,21 @@ development repository and are not included here.
 
 ## Dependencies (lake `require`, pinned; no code is copied)
 
-* [overfull-criteria](https://github.com/jtraverso/overfull-criteria) @ `ce7f10c`
-  (PALOMAR-2026-11-22-000032). It provides robust expanders, the Kühn–Osthus robust
-  decomposition machinery, Vizing's theorem and other tools.
+* [overfull-criteria](https://github.com/jtraverso/overfull-criteria) @ `6a0889e`
+  (version 2 of PALOMAR-2026-11-22-000032). It provides robust expanders, the Kühn–Osthus robust
+  decomposition machinery, Vizing's theorem and other tools. Version 2 adds the keep forms
+  used here: the modules `OverfullWork.KuhnOsthus*Keep` and
+  `OverfullWork.KuhnOsthusPrescribedEndpointInterval`.
 * [dense-hamilton-decompositions](https://github.com/jtraverso/dense-hamilton-decompositions) @
   `7243fec` (PALOMAR-2026-11-30-000040, Phase 1 of this CKLOT formalization). This package
   imports its module `DenseHamDecomp.Robust`.
 * [walecki-decompositions](https://github.com/jtraverso/walecki-decompositions) @ `5e8a6ea`
   (PALOMAR-2026-11-08-000007). From it, `Walecki.hamiltonian_cycles_odd` is used.
 
-Eight files in `RobustDecomp/` restate lemmas of PALOMAR-2026-11-22-000032 with stronger
-conclusions: `Keep`, `PrepareKeep`, `JointKeep`, `ParityKeep`, `ParityReserveKeep`,
-`ParityCommonKeep`, `RobustDecompKeep` and `PrescribedPiece`. Each gets new names and new
-statements, and its proof is adapted from the original. The dependency's exported statements
-forget which special path system each Hamilton cycle contains, and CKLOT Lemma 2.9.4(ii)(b)
-needs that information. Every such file names the lemma of the dependency that it strengthens.
+Three files in `RobustDecomp/` generalise packing lemmas of PALOMAR-2026-11-22-000032, and their
+proofs follow the dependency's: `PrescribedWinding` (prescribed exceptional endpoints),
+`AssemblyDeletion` (packing after deleting a sparse digraph) and `IndexedPacking`
+(index-dependent steps). Each names the lemma it generalises.
 
 ## Building
 
