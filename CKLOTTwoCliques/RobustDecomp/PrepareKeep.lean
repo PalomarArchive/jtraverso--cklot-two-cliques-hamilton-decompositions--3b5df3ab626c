@@ -33,27 +33,24 @@ theorem arc_owners_of_disjoint_sup (A B : Digraph V) (D C : J → Digraph V)
     (hDA : ∀ x y, A.Adj x y → ∃! i, (D i).Adj x y)
     (hCB : ∀ x y, B.Adj x y → ∃! i, (C i).Adj x y) :
     (∀ i, D i ⊔ C i ≤ A ⊔ B) ∧ ∀ x y, (A ⊔ B).Adj x y → ∃! i, (D i ⊔ C i).Adj x y := by
-  refine ⟨fun i => sup_le_sup (hA i) (hB i),?_⟩
-  intro x y h
-  rcases h with ha | hb
-  · obtain ⟨i,hi,hOwner⟩ := hDA x y ha
-    refine ⟨i,Or.inl hi,?_⟩
-    rintro j (hj | hj)
-    · exact hOwner j hj
-    · exact (disjoint_iff_inf_le.mp hDis ⟨ha,hB _ hj⟩).elim
-  · obtain ⟨i,hi,hOwner⟩ := hCB x y hb
-    refine ⟨i,Or.inr hi,?_⟩
-    rintro j (hj | hj)
-    · exact (disjoint_iff_inf_le.mp hDis ⟨hA _ hj,hb⟩).elim
-    · exact hOwner j hj
+  -- an arc lies in at most one of `A`, `B`
+  have hAB : ∀ x y, A.Adj x y → B.Adj x y → False := fun x y ha hb =>
+    (disjoint_iff_inf_le.mp hDis ⟨ha, hb⟩).elim
+  constructor
+  · exact fun i => sup_le_sup (hA i) (hB i)
+  · intro x y hxy
+    by_cases ha : A.Adj x y
+    · obtain ⟨i, hi, hu⟩ := hDA x y ha
+      exact ⟨i, Or.inl hi, fun j hj => hj.elim (hu j) (fun hc => (hAB x y ha (hB j hc)).elim)⟩
+    · have hb : B.Adj x y := hxy.resolve_left ha
+      obtain ⟨i, hi, hu⟩ := hCB x y hb
+      exact ⟨i, Or.inr hi, fun j hj => hj.elim (fun hd => (ha (hA j hd)).elim) (hu j)⟩
 
 theorem lifted_arc_owners_of (e : W ↪ V) (A : Digraph W) (D : J → Digraph W)
     (h : ∀ x y, A.Adj x y → ∃! i, (D i).Adj x y) :
     ∀ x y, (liftDirectedPair e e A).Adj x y → ∃! i, (liftDirectedPair e e (D i)).Adj x y := by
-  rintro x y ⟨a,b,rfl,rfl,ha⟩
-  obtain ⟨i,hi,hOwner⟩ := h a b ha
-  exact ⟨i,(liftDirectedPair_adj e e (D i) a b).mpr hi,
-    fun j hj => hOwner j ((liftDirectedPair_adj e e (D j) a b).mp hj)⟩
+  rintro _ _ ⟨a, b, rfl, rfl, hab⟩
+  simpa only [liftDirectedPair_adj] using h a b hab
 
 variable [Fintype V]
 

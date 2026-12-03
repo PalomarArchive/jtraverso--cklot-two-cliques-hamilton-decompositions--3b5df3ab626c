@@ -156,8 +156,8 @@ theorem finRotate_two_ne_self {n : ℕ} (hn : 3 ≤ n) (i : Fin n) :
 
 theorem finCongr_finRotate {a b : ℕ} (h : a = b) (i : Fin a) :
     finCongr h (finRotate a i) = finRotate b (finCongr h i) := by
-  subst h
-  rfl
+  cases h
+  simp only [finCongr_refl, Equiv.refl_apply]
 
 theorem encodedHost_loopless {α : Type*} [Fintype α] [DecidableEq α] {T : ℕ} {ι : Type*}
     (G₀ : Digraph α) (rows : ι → Fin T → α × α) (hLoop : ∀ v, ¬ G₀.Adj v v) (u : α ⊕ Fin T) :

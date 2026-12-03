@@ -28,17 +28,16 @@ universe u
 
 theorem finRotate_eq_zero_iff {n : ℕ} (j : Fin (n+1)) :
     finRotate (n+1) j = 0 ↔ j.val+1=n+1 := by
-  by_cases hj : j = Fin.last n
-  · subst j
-    simp
-  · constructor
-    · intro heq
-      have hv := congrArg Fin.val heq
-      rw [coe_finRotate_of_ne_last hj] at hv
-      simp at hv
-    · intro heq
-      have hh := Fin.val_lt_last hj
-      omega
+  have hlt := j.isLt
+  constructor
+  · intro h0
+    by_contra hne
+    have hj : j ≠ Fin.last n := fun h => hne (by rw [h, Fin.val_last])
+    have hv := congrArg Fin.val h0
+    rw [coe_finRotate_of_ne_last hj, Fin.val_zero] at hv
+    omega
+  · intro hv
+    rw [show j = Fin.last n from Fin.ext (by rw [Fin.val_last]; omega), finRotate_last]
 
 set_option maxHeartbeats 2000000 in
 theorem prescribed_intervals_on_winding_intervals
